@@ -8,16 +8,27 @@ using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 
 [assembly: AssemblyTitle("YiGuFormations")]
-[assembly: AssemblyVersion("2.1.0.0")]
+[assembly: AssemblyVersion("3.1.0.0")]
 
 namespace YiGuFormations
 {
     public sealed class SubModule : MBSubModuleBase
     {
 #if !SIMULATION
+        protected override void OnGameStart(Game game,IGameStarter starter)
+        {
+            base.OnGameStart(game,starter);
+            if(!GameNetwork.IsMultiplayerOrReplay)NativeOrders.Install();
+        }
         protected override void OnApplicationTick(float dt)
         {
             OrdersWindow.Pump();
+            var mission=Mission.Current;
+            if(mission!=null)
+            {
+                var menu=mission.GetMissionBehavior<FormationMenu>();
+                if(menu!=null)menu.PumpDeployment();
+            }
         }
 #endif
         public override void OnMissionBehaviorInitialize(Mission mission)
@@ -25,7 +36,12 @@ namespace YiGuFormations
             base.OnMissionBehaviorInitialize(mission);
             if (mission != null && !GameNetwork.IsMultiplayerOrReplay &&
                 mission.GetMissionBehavior<FormationMenu>() == null)
+            {
+#if !SIMULATION
+                NativeOrders.Install();
+#endif
                 mission.AddMissionBehavior(new FormationMenu());
+            }
         }
     }
 
@@ -66,6 +82,9 @@ namespace YiGuFormations
                 bool commandKey = ctrl && Input.IsKeyPressed(InputKey.N);
                 bool hotkey = commandKey || (ctrl && Input.IsKeyPressed(InputKey.M));
                 if (battle != null && battle.HasSquads) MaintainSquads(dt);
+#if !SIMULATION
+                if(SpecialTick(ctrl,hotkey,dt))return;
+#endif
                 if (pending == null && !hotkey && hintShown) return;
                 if (Mission == null || Mission != Mission.Current || Mission.IsMissionEnding ||
                     Mission.MissionIsEnding || GameNetwork.IsMultiplayerOrReplay)
@@ -80,7 +99,7 @@ namespace YiGuFormations
                     if (CanCommand() && !InformationManager.IsAnyInquiryActive())
                     {
                         hintShown = true;
-                        Notify("Ctrl + M 分队，Ctrl + N 指挥第 9 队及以上。", Colors.Cyan);
+                        Notify("Ctrl + M 分队，Ctrl + P 选将与预设，PageDown 切换扩展队。", Colors.Cyan);
                     }
                     return;
                 }
@@ -128,6 +147,9 @@ namespace YiGuFormations
 
         public override void OnRemoveBehavior()
         {
+#if !SIMULATION
+            EndLineup();
+#endif
             DisposeBoard();
             closed = true;
             pending = null;
@@ -137,6 +159,9 @@ namespace YiGuFormations
 
         public override void OnClearScene()
         {
+#if !SIMULATION
+            EndLineup();
+#endif
             DisposeBoard();
             pending = null;
             if (battle != null) battle.ClearScene();
@@ -260,11 +285,11 @@ namespace YiGuFormations
             {
                 int next = battle.NextNumber();
                 rows.Add(new InquiryElement(next, "第 " + next + " 队  ·  新建扩展队", null, true,
-                    "单独列阵，用 Ctrl + N 指挥"));
+                    "单独列阵，PageDown 切页指挥"));
                 rows.Add(new InquiryElement("custom", "指定扩展队号…", null, true, "输入任意未用的队号，从 9 开始"));
             }
             Pick("精细编组 · 分入空队", filter.Label + " × " + count +
-                 "   原版用数字键，扩展队用 Ctrl + N。", rows, false, "确认编组", id =>
+                 "   PageDown 切至扩展队，Home 回原版。", rows, false, "确认编组", id =>
             {
                 if (id is string) { AskNumber(from, filter, count); return; }
                 if (id is int) { CreateSquad(from, filter, count, (int)id); return; }

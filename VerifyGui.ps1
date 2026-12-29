@@ -1,11 +1,12 @@
 param(
     [Parameter(Mandatory)][string]$Game,
     [Parameter(Mandatory)][string]$Module,
-    [Parameter(Mandatory)][Reflection.Assembly]$Assembly
+    [Parameter(Mandatory)][Reflection.Assembly]$Assembly,
+    [string]$Movie='YiGuOrders'
 )
 $ErrorActionPreference='Stop'
 $bin=Join-Path $Game 'bin\Win64_Shipping_Client'
-$file=Join-Path $Module 'GUI\Prefabs\YiGuOrders.xml'
+$file=Join-Path $Module "GUI\Prefabs\$Movie.xml"
 
 # Resolve actual widgets and run the game's own XML parser with the data
 # binding extension enabled. This also parses the item templates of lists.
@@ -42,8 +43,10 @@ foreach($folder in 'Native','SandBox','YiGuThreeKingdoms'){
     }
 }
 $sprites=[IO.File]::ReadAllText("$Game\Modules\Native\GUI\NativeSpriteData.xml")
-$vm=$Assembly.GetType('YiGuFormations.OrdersVM',$true)
-$row=$Assembly.GetType('YiGuFormations.OrderRowVM',$true)
+$vmName=@{YiGuOrders='OrdersVM';YiGuLineup='PlanVM';YiGuDeployTab='DeployTab'}[$Movie]
+$rowName=if($Movie -eq 'YiGuLineup'){'PlanLineVM'}else{'OrderRowVM'}
+$vm=$Assembly.GetType("YiGuFormations.$vmName",$true)
+$row=$Assembly.GetType("YiGuFormations.$rowName",$true)
 function Get-ModelProperty([type]$owner,[string]$name) {
     $p=$owner.GetProperty($name)
     if(!$p -or !$p.GetGetMethod() -or !$p.IsDefined([TaleWorlds.Library.DataSourceProperty],$true)){
@@ -109,6 +112,10 @@ foreach($e in $all){
     }
     Test-FixedAxis $e 'X' 'Width' 'Horizontal' 'Right'
     Test-FixedAxis $e 'Y' 'Height' 'Vertical' 'Bottom'
+}
+if($Movie -eq 'YiGuDeployTab'){
+    Write-Output "PASS: deployment tab, $n widgets, $bound bindings"
+    return
 }
 $sheet=$doc.SelectSingleNode("//*[@Id='OrdersBoard']")
 if(!$sheet -or $sheet.HorizontalAlignment -ne 'Center' -or $sheet.VerticalAlignment -ne 'Center' -or

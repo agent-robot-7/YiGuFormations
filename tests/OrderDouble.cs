@@ -7,6 +7,8 @@ namespace TaleWorlds.Engine
     {
         public bool IsValid;
         public Vec3 Point;
+        public Vec2 AsVec2 {get{return new Vec2(Point.x,Point.y);}}
+        public void SetVec2(Vec2 p){Point=new Vec3(p.x,p.y,Point.z);}
         public static WorldPosition Invalid { get { return default(WorldPosition); } }
         public WorldPosition(Scene scene, Vec3 position) { Point = position; IsValid = true; }
     }

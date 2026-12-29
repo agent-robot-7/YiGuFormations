@@ -70,6 +70,7 @@ internal static partial class Simulation
         var a = new Agent { Team = f.Team, Formation = f, Index = ++serial,
             Character = new Description { StringId = id, Name = name } };
         a.Equipment[0] = Weapon("lz201_liangzhou_inf_spear_04", WeaponClass.TwoHandedPolearm);
+        f.Team.ActiveAgents.Add(a);
         return a;
     }
     private static void Choose(string prefix)
@@ -219,6 +220,9 @@ internal static partial class Simulation
         CheckRoles();
         CheckExtended();
         CheckOrdersUI();
+        PlanChecks();
+        RuleChecks();
+        CrewChecks();
         Console.WriteLine("PASS: " + checks + " checks with native inquiry events and a simulated battle.");
     }
 }

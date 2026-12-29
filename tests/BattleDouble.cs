@@ -62,6 +62,8 @@ namespace TaleWorlds.MountAndBlade
     }
     public class Team
     {
+        public readonly List<Agent> ActiveAgents=new List<Agent>();
+        public Agent GeneralAgent;
         public bool IsPlayerGeneral = true;
         public OrderController PlayerOrderController = new OrderController();
         public Formation[] Slots;
@@ -152,9 +154,13 @@ namespace TaleWorlds.MountAndBlade
     public class Description
     {
         public string StringId, Name;
+        public int Tier=1;
+        public string CultureId, CultureName;
     }
     public class Agent
     {
+        public int ServiceNo;
+        public string ServiceName, ServiceTitle;
         public bool IsHuman = true, IsAIControlled = true, Active = true;
         public bool IsPlayerUnit, IsPlayerControlled, IsHero, IsDetachedFromFormation, IsUsingGameObject,
                     IsRunningAway, Retreat, HasMount, HasShieldCached;
@@ -171,6 +177,7 @@ namespace TaleWorlds.MountAndBlade
                 if (formation != null)
                 {
                     formation.Units.Remove(this);
+                    if(formation.Captain==this)formation.Captain=null;
                     if (formation.CountOfUnits == 0) formation.IsAIControlled = true;
                 }
                 formation = value;

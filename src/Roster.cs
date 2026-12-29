@@ -5,6 +5,9 @@ using System.Linq;
 using System.Text;
 using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
+#if !SIMULATION
+using TaleWorlds.CampaignSystem;
+#endif
 
 namespace YiGuFormations
 {
@@ -20,7 +23,11 @@ namespace YiGuFormations
         public readonly Agent Unit;
         public readonly Formation Source;
         public readonly string Id, Name;
+        internal readonly int ServiceNo;
+        internal readonly string ServiceName, ServiceTitle;
         public readonly Role Roles;
+        public readonly int Tier;
+        public readonly string CultureId, CultureName;
 
         public readonly int GroupNumber;
         public Soldier(Agent unit, int groupNumber)
@@ -31,8 +38,33 @@ namespace YiGuFormations
             Id = unit.Character.StringId;
             Name = unit.Character.Name.ToString();
             if (String.IsNullOrWhiteSpace(Name)) Name = Id;
+            RosterIdentity.Read(unit,out ServiceNo,out ServiceName,out ServiceTitle);
             Roles = ReadRoles(unit, Name);
+#if SIMULATION
+            Tier=unit.Character.Tier;
+            CultureId=unit.Character.CultureId;
+            CultureName=unit.Character.CultureName;
+#else
+            Tier=ReadTier(unit.Character);
+            var culture=unit.Character.Culture;
+            if(culture!=null)
+            {
+                CultureId=culture.StringId;
+                if(culture.Name!=null)CultureName=culture.Name.ToString();
+            }
+#endif
+            if(String.IsNullOrWhiteSpace(CultureName))CultureName="未详";
         }
+#if !SIMULATION
+        internal static int ReadTier(BasicCharacterObject troop)
+        {
+            var character=troop as CharacterObject;
+            // The campaign model supports YiGu ranks above the native battle cap.
+            if(character!=null && Campaign.Current!=null && Campaign.Current.Models!=null &&
+               Campaign.Current.Models.CharacterStatsModel!=null)return character.Tier;
+            return troop.GetBattleTier();
+        }
+#endif
 
         private static bool SpearName(string name)
         {
@@ -83,22 +115,29 @@ namespace YiGuFormations
         public readonly Role RoleMask;
         public readonly int Available;
         public readonly string Hint;
+        public readonly int Tier;
+        public readonly string CultureId;
 
-        public Filter(string label, Role role, string troopId, int available, string hint)
+        public Filter(string label, Role role, string troopId, int available, string hint, int tier=-1,string cultureId=null)
         {
             Label = label;
             RoleMask = role;
             TroopId = troopId;
             Available = available;
             Hint = hint;
+            Tier=tier;
+            CultureId=cultureId;
         }
 
         public bool Matches(Soldier s)
         {
-            return TroopId == null ? (s.Roles & RoleMask) != 0 : s.Id == TroopId;
+            return (TroopId!=null || RoleMask!=Role.None || Tier>=0 || CultureId!=null) &&
+                (TroopId==null || s.Id==TroopId) &&
+                (RoleMask==Role.None || (s.Roles & RoleMask)!=0) &&
+                (Tier<0 || Tier==s.Tier) && (CultureId==null || CultureId==s.CultureId);
         }
 
-        public static List<Filter> Build(List<Soldier> soldiers)
+        internal static List<Filter> Roles(List<Soldier> soldiers)
         {
             var result = new List<Filter>();
             Action<string, Role, string> addRole = (name, mask, hint) =>
@@ -114,6 +153,11 @@ namespace YiGuFormations
             addRole("近战骑兵", Role.Cavalry, "骑乘且不带弓弩");
             addRole("骑射兵", Role.HorseArcher, "骑乘且带弓或弩");
             addRole("近战步兵", Role.Foot, "未骑乘且不带弓弩");
+            return result;
+        }
+        public static List<Filter> Build(List<Soldier> soldiers)
+        {
+            var result=Roles(soldiers);
             // IDs distinguish troops with identical localized names.
             var groups = soldiers.GroupBy(s => s.Id).OrderBy(g => g.First().Name)
                                  .ThenBy(g => g.Key, StringComparer.Ordinal).ToList();

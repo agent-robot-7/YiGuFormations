@@ -14,7 +14,7 @@ namespace YiGuFormations
     // toggles the global engine pause or clears another view's disable request.
     internal sealed class OrdersWindow : IDisposable
     {
-        private const string MovieName="YiGuOrders";
+        private string MovieName="YiGuOrders";
         private const string BoardId="OrdersBoard";
         private static OrdersWindow active;
         private readonly Mission mission;
@@ -43,9 +43,11 @@ namespace YiGuFormations
         }
 
         internal static OrdersWindow Open(Mission mission,ViewModel model,Func<bool> stillValid,
-                                          Action<bool> ended,Action<InputKey> key,Action<float,float,bool> wheel)
+                                          Action<bool> ended,Action<InputKey> key,Action<float,float,bool> wheel,
+                                          string movieName="YiGuOrders")
         {
             var window=new OrdersWindow(mission,model,stillValid,ended,key,wheel);
+            window.MovieName=movieName;
             try
             {
                 if(active==null && window.Show())
@@ -148,6 +150,8 @@ namespace YiGuFormations
                 input.IsKeyReleased(InputKey.Escape))
             {
                 // Leave the focus mask in place through the Esc release frame.
+                var picker=model as TroopPickerVM;
+                if(picker!=null&&picker.Back())return true;
                 Request(false);
                 return true;
             }

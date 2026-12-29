@@ -68,7 +68,7 @@ namespace YiGuFormations
             if (error != null) { Notify(error, Colors.Yellow); return; }
             page = (number - 1) / 8;
             Notify(filter.Label + " × " + count + " 已编入第 " + number +
-                   " 队。按 Ctrl + N 下令。", Colors.Green);
+                   " 队。按 PageDown 切页，或用 Ctrl + N 下令。", Colors.Green);
         }
 
         private void OpenSquads(bool search)
@@ -93,8 +93,8 @@ namespace YiGuFormations
             }
             if (pages.Count > 1 && !search)
             {
-                rows.Add(new InquiryElement(PageAction.Next, "下一页  ›", null));
-                rows.Add(new InquiryElement(PageAction.Previous, "上一页  ‹", null));
+                rows.Add(new InquiryElement(PageAction.Next, "下一页  〉", null));
+                rows.Add(new InquiryElement(PageAction.Previous, "上一页  〈", null));
                 rows.Add(new InquiryElement(PageAction.Search, "跨页查找与多选…", null));
             }
             if (search) rows.Add(new InquiryElement(PageAction.Back, "回到分页列表", null));

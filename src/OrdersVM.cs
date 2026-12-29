@@ -11,6 +11,10 @@ namespace YiGuFormations
     public sealed class OrderRowVM: ViewModel
     {
         readonly Action<OrderRowVM> choose;
+        readonly Action browse;
+        [DataSourceProperty] public bool CanBrowse {get{return browse!=null;}}
+        [DataSourceProperty] public bool IsExact {get{return browse==null;}}
+        public void ExecuteBrowse(){if(browse!=null)browse();}
         internal readonly object Value;
         bool active,focused;
         [DataSourceProperty] public int Number {get;private set;}
@@ -34,15 +38,15 @@ namespace YiGuFormations
             internal set{if(focused!=value){focused=value;OnPropertyChangedWithValue(value,"Focused");}}
         }
         internal OrderRowVM(int n,string title,string detail,string count,object value,Action<OrderRowVM> action,
-            bool enabled=true,string key="",string art="",string mark="")
+            bool enabled=true,string key="",string art="",string mark="",Action browse=null)
         {
             Number=n;Title=title;Detail=detail;Count=count;Value=value;choose=action;
-            Enabled=enabled;Key=key;Art=art??"";Mark=mark;
+            Enabled=enabled;Key=key;Art=art??"";Mark=mark;this.browse=browse;
         }
         public void ExecuteChoose(){if(Enabled)choose(this);}
     }
 
-    public sealed partial class OrdersVM: ViewModel
+    public sealed partial class OrdersVM: TroopPickerVM
     {
         readonly BattleOrders battle;
         readonly Func<string,string> portrait;
@@ -51,15 +55,14 @@ namespace YiGuFormations
         readonly List<OrderRowVM> sourceRows=new List<OrderRowVM>();
         readonly List<Squad> active;
         readonly HashSet<Squad> selection=new HashSet<Squad>();
-        List<Filter> filters=new List<Filter>(),visible=new List<Filter>();
         List<Soldier> roster;
         List<Squad> results;
         Formation source,native;
         Filter chosen;
         const int PageSize=7;
-        int sourcePage,troopPage,orderPage;
+        int sourcePage,orderPage;
         string query="",amount="",number="";
-        bool command,merge,extra,types,finished,combo;
+        bool command,merge,extra,finished,combo;
         internal Action<FormationMenu> Apply {get;private set;}
         internal int[] SelectedNumbers {get{return selection.Select(s=>s.Number).OrderBy(i=>i).ToArray();}}
         [DataSourceProperty] public MBBindingList<OrderRowVM> Sources {get;private set;}
@@ -81,12 +84,13 @@ namespace YiGuFormations
         [DataSourceProperty] public string SearchHint {get{return command?"按队号或兵种查找":"查找兵种或分类";}}
         [DataSourceProperty] public string SearchText
         {
-            get{return query;}
+            get{return command?query:TroopSearch;}
             set
             {
+                if(!command){if(!finished)TroopSearch=value;return;}
                 string v=value??"";if(v==query||finished)return;query=v;
                 OnPropertyChangedWithValue(query,"SearchText");
-                if(command)ShowSquads(0);else ShowTroops(0);
+                ShowSquads(0);
             }
         }
         [DataSourceProperty] public string Amount
@@ -101,16 +105,13 @@ namespace YiGuFormations
         }
         [DataSourceProperty] public string PageText
         {
-            get{return command?Page(orderPage,results.Count,8):Page(troopPage,visible.Count,PageSize);}
+            get{return command?Page(orderPage,results.Count,8):TypePage;}
         }
         [DataSourceProperty] public string SourcePage {get{return Page(sourcePage,sourceRows.Count,PageSize);}}
         [DataSourceProperty] public bool NoTroops {get{return Troops.Count==0;}}
         [DataSourceProperty] public bool NoSquads {get{return Squads.Count==0;}}
         [DataSourceProperty] public string SquadHint {get{return active.Count==0?"尚无扩展队。点上方「调兵分队」新建第 9 队。":"未找到队伍，试试清空搜索。";}}
         [DataSourceProperty] public string TroopHint {get{return query.Trim().Length>0?"没有匹配项，试试清空搜索。":"暂无可调兵力，请换一支来源队或收回指挥权。";}}
-        [DataSourceProperty] public string FilterLabel {get{return types?"按装备分类":"按具体兵种";}}
-        [DataSourceProperty] public string SwitchLabel {get{return types?"看具体兵种":"按装备分类";}}
-        [DataSourceProperty] public string TroopCount {get{return "二    "+(types?"装备分类":"选择兵种")+"  "+visible.Count;}}
         [DataSourceProperty] public string ChosenName {get{return chosen==null?"待选兵种":chosen.Label;}}
         [DataSourceProperty] public string Available {get{return "可调 "+Maximum+" 人";}}
         [DataSourceProperty] public bool IsExtra {get{return extra;}}
@@ -123,7 +124,7 @@ namespace YiGuFormations
         [DataSourceProperty] public string Footer
         {
             get{return tip.Length>0?tip:command?"1–8 选本页队伍     ·     0 全选扩展队     ·     退格清除     ·     滚轮翻页     ·     T 组合军令     ·     Esc 关闭":
-                   "滚轮分栏翻页     ·     点击人数可直接输入     ·     原版队用数字键指挥，扩展队用 Ctrl + N     ·     Esc 关闭";}
+                   "滚轮分栏翻页     ·     点击人数可直接输入     ·     PageDown 切换扩展队     ·     Ctrl + P 选将和预设     ·     Esc 关闭";}
         }
         private string tip="";
         private bool allowExtra;
@@ -201,29 +202,22 @@ namespace YiGuFormations
         }
         private void ReadTypes()
         {
-            filters=Filter.Build(battle.InScope(roster,source));
-            ShowTroops(0);
+            SetPool(battle.InScope(roster,source),Divide.Name);
         }
-        public void ExecuteTypes()
+        internal override bool Back(){return !command&&base.Back();}
+        internal override void DrawChoices()
         {
-            types=!types;query="";Notify("SwitchLabel","SearchText");
-            ShowTroops(0);
-        }
-        private void ShowTroops(int index)
-        {
-            var q=query.Trim();
-            visible=filters.Where(f=>(types==(f.TroopId==null))&&(Has(f.Label,q)||Has(f.TroopId,q))).ToList();
-            troopPage=Math.Max(0,Math.Min(index,Last(visible.Count,PageSize)));
+            if(command)return;
             Troops.Clear();
-            foreach(var f in visible.Skip(troopPage*PageSize).Take(PageSize))
+            foreach(var f in Choices)
             {
-                var first=f.Label.Substring(0,1);
-                var hint=f.Hint.Split('\n')[0];
-                if(hint.Length>23)hint=hint.Substring(0,22)+"…";
-                Troops.Add(new OrderRowVM(0,f.Label,hint,f.Available+" 人",f,ChooseTroop,true,"",Art(f.TroopId),first));
+                var item=f;
+                string mark=f.Tier>=0&&f.TroopId==null?f.Tier.ToString():f.Label.Substring(0,1);
+                Troops.Add(new OrderRowVM(0,f.Label,f.Hint,f.Available+" 人",f,ChooseTroop,true,"",Art(f.TroopId),mark,
+                    f.TroopId!=null?null:(Action)(()=>Browse(item))));
             }
-            ChooseTroop(Troops.FirstOrDefault());
-            Notify("TroopCount","PageText","NoTroops","TroopHint");
+            ChooseTroop(ByName?Troops.FirstOrDefault():null);
+            Notify("SearchText","PageText","NoTroops","TroopHint");
         }
         private void ChooseTroop(OrderRowVM row)
         {
@@ -294,12 +288,12 @@ namespace YiGuFormations
         public void ExecuteNext()
         {
             if(command){if(orderPage<Last(results.Count,8))ShowSquads(orderPage+1);}
-            else if(troopPage<Last(visible.Count,PageSize))ShowTroops(troopPage+1);
+            else ExecuteTypeNext();
         }
         public void ExecutePrevious()
         {
             if(command){if(orderPage>0)ShowSquads(orderPage-1);}
-            else if(troopPage>0)ShowTroops(troopPage-1);
+            else ExecuteTypeBack();
         }
         public void ExecuteClose(){if(!finished){finished=true;end(false);}}
         private void Send(Action<FormationMenu> request)

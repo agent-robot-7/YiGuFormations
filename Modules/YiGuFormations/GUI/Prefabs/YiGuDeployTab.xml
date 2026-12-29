@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Prefab>
+<Window>
+<Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="364" SuggestedHeight="52" PositionXOffset="0" PositionYOffset="-110" HorizontalAlignment="Center" VerticalAlignment="Bottom" DoNotAcceptEvents="true">
+<Children>
+<ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="364" SuggestedHeight="52" PositionXOffset="0" PositionYOffset="0" Brush="Popup.Button.Base" Command.Click="ExecuteOpen" DoNotPassEventsToChildren="true">
+<Children>
+<Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="356" SuggestedHeight="44" PositionXOffset="4" PositionYOffset="4" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#153F3BDB" />
+<TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="358" SuggestedHeight="52" PositionXOffset="3" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF2D7FF" Text="@Caption" DoNotAcceptEvents="true" />
+</Children>
+</ButtonWidget>
+</Children>
+</Widget>
+</Window>
+</Prefab>

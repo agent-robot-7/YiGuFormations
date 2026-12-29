@@ -13,7 +13,12 @@ namespace YiGuFormations
         public readonly int Number;
         public readonly string Label;
         public readonly Formation Form;
-        internal string TroopId;
+        internal string TroopId,CultureId;
+        internal int Tier=-1;
+        internal Role Mask;
+        internal readonly List<Detail> Parts=new List<Detail>();
+        internal int InitialCount;
+        internal string Position="原地";
         public string LastMove = "就地列阵";
         public string LastShape="", LastFire="";
         public string OrderText
@@ -96,6 +101,7 @@ namespace YiGuFormations
         private void Forget(Squad squad)
         {
             if (squad.Form.CountOfUnits != 0) return;
+            if(orders.SelectedFormations.Contains(squad.Form))orders.DeselectFormation(squad.Form);
             var all = team.FormationsIncludingSpecialAndEmpty;
             int index = all.IndexOf(squad.Form);
             if (index >= BuiltIn) all.RemoveAt(index);
@@ -121,6 +127,7 @@ namespace YiGuFormations
                 for (int i = all.Count - 1; i >= BuiltIn; --i)
                     if (all[i] != null && byForm.ContainsKey(all[i])) all.RemoveAt(i);
             squads.Clear();
+            heroHomes.Clear();
             byForm.Clear();
             separated.Clear();
         }
@@ -146,6 +153,7 @@ namespace YiGuFormations
                     if (a.IsActive() && a.Team == team && a.Formation == f &&
                         !a.IsDetachedFromFormation && !a.IsUsingGameObject) survivors.Add(a);
                 });
+                if (f.Captain != null && survivors.Contains(f.Captain)) f.Captain = null;
                 foreach (var a in survivors) a.Formation = parent;
                 if (f.CountOfUnits > 0 && f.PlayerOwner == player) f.PlayerOwner = null;
                 if (survivors.Count > 0) team.TriggerOnFormationsChanged(parent);
@@ -161,13 +169,36 @@ namespace YiGuFormations
             var chosen = Choose(from, filter, count);
             if (chosen.Count != count)
                 return "当前仅剩 " + chosen.Count + " 名符合条件的士兵，已取消编组。";
+            return SplitChosen(chosen,filter,number);
+        }
+
+        private string SplitChosen(List<Soldier> chosen,Filter filter,int number,List<Detail> parts=null)
+        {
+            if(chosen.Count==0 || !Available(number) || !LayoutOK() ||
+               chosen.Any(x=>x.Unit.Formation!=x.Source))return "编组条件已变化。";
 
             // A distinct managed formation owns its roster, arrangement, movement and
             // orders. Preserve the source's valid native tag (0..7). Team.Tick and
             // enemy queries enumerate the full list. The 8 HUD entries stay untouched.
             var unit = new Formation(team, chosen[0].Source.Index);
             unit.PlayerOwner = player;
-            var squad = new Squad(number, filter.Label, unit){TroopId=filter.TroopId};
+            string label=filter.Label;
+            var original=new List<Detail>();
+            if(parts!=null && parts.Count>0)
+            {
+                var byType=chosen.ToLookup(s=>s.Id);
+                foreach(var p in parts)
+                {
+                    var entry=p.PartCopy(p.Count);
+                    entry.InitialCount=byType[p.Id].Count();
+                    original.Add(entry);
+                }
+                var present=original.Where(p=>p.InitialCount>0).ToList();
+                label=present.Count==1?present[0].Label:"混编 · "+present.Count+" 种";
+            }
+            var squad = new Squad(number, label, unit){TroopId=filter.TroopId,Mask=filter.RoleMask,
+                Tier=filter.Tier,CultureId=filter.CultureId,InitialCount=chosen.Count};
+            squad.Parts.AddRange(original);
             team.FormationsIncludingSpecialAndEmpty.Add(unit);
             squads.Add(number, squad);
             byForm.Add(unit, squad);
@@ -203,21 +234,24 @@ namespace YiGuFormations
                 if (!SourceAllowed(squad.Form)) return "暂时无法调动第 " + squad.Number + " 队。";
                 squad.Form.ApplyActionOnEachUnit(a => units.Add(a));
             }
-            return TransferExact(units, destination);
+            return TransferExact(units, destination, true);
         }
 
         // Using the stock order controller on an off-bar formation would refresh
         // the unrelated HUD card with the same engine tag. Instead, change the exact
         // agents inside the engine's mass-transfer brackets and refresh regular cards.
-        private string TransferExact(List<Agent> units, Formation target)
+        private string TransferExact(List<Agent> units, Formation target,bool returning=false)
         {
             if (units.Count == 0 || !LayoutOK() || (!IsRegular(target) && !IsExtended(target)) ||
                 (target.CountOfUnits > 0 ? !SourceAllowed(target) : !TargetAllowed(target)))
                 return "目标队暂时无法接收，已取消。";
             var origins = units.Select(a => a.Formation).ToArray();
             var sources = origins.Distinct().ToList();
+            var leaders=sources.Where(f=>f.Captain!=null).ToDictionary(f=>f,f=>f.Captain);
+            Func<Agent,Formation,bool> movable=(a,f)=>Eligible(a,f)||
+                (returning && IsExtended(f) && EligibleHero(a,f));
             if (sources.Contains(target) || units.Distinct().Count() != units.Count ||
-                sources.Any(s => !SourceAllowed(s)) || units.Any(a => !Eligible(a, a.Formation)))
+                sources.Any(s => !SourceAllowed(s)) || units.Any(a => !movable(a, a.Formation)))
                 return "有人已离队、溃逃或在使用器械，暂时无法整队调动。";
 
             var oldOwner = target.PlayerOwner;
@@ -246,7 +280,8 @@ namespace YiGuFormations
                 }
                 for (int i = 0; i < units.Count; ++i)
                 {
-                    if (!Eligible(units[i], origins[i])) throw new InvalidOperationException("Roster changed");
+                    if (!movable(units[i], origins[i])) throw new InvalidOperationException("Roster changed");
+                    if(returning && origins[i].Captain==units[i])origins[i].Captain=null;
                     units[i].Formation = target;
                 }
                 if (target.CountOfUnits != before + units.Count || units.Any(a => a.Formation != target))
@@ -265,6 +300,8 @@ namespace YiGuFormations
                     }
                 }
                 returned = true;
+                if(returning)foreach(var item in leaders)
+                    if(item.Value.Formation==item.Key && item.Value.IsActive())item.Key.Captain=item.Value;
             }
             finally
             {

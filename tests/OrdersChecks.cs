@@ -88,12 +88,12 @@ internal static partial class Simulation
         var test = new OrdersHarness();
         vm = test.Open();
         var first = vm.Troops.Select(s => s.Title).ToArray();
-        Expect(first.Length == 7 && first.Distinct().Count() == 7, "first seven troop rows");
+        Expect(first.Length == 8 && first.Distinct().Count() == 8, "first eight troop rows");
         vm.ExecuteNext();
         var next = vm.Troops.Select(s => s.Title).ToArray();
-        Expect(next.Length == 7 && !next.Intersect(first).Any(), "troop pagination");
+        Expect(next.Length == 8 && !next.Intersect(first).Any(), "troop pagination");
         vm.ExecuteNext();
-        Expect(vm.Troops.Count == 5, "last page excludes captain and hero");
+        Expect(vm.Troops.Count == 3, "last page excludes captain and hero");
         vm.ExecutePrevious();
         Expect(next.SequenceEqual(vm.Troops.Select(s => s.Title)), "previous troop page");
         vm.SearchText = "同名";
@@ -105,7 +105,7 @@ internal static partial class Simulation
         vm.SearchText = "无此编制";
         Expect(vm.Troops.Count == 0 && !vm.CanSubmit, "hidden troop cannot be submitted after search");
         vm.SearchText = "";
-        vm.ExecuteTypes();
+        vm.ExecuteRole();
         var spears = vm.Troops.Single(t => t.Title.Contains("枪矛步兵"));
         spears.ExecuteChoose();
         vm.ExecuteAll();

@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Prefab>
+  <Window>
+    <Widget WidthSizePolicy="StretchToParent" HeightSizePolicy="StretchToParent" Sprite="BlankWhiteSquare_9" Color="#071112A7">
+      <Children>
+        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1720" SuggestedHeight="960" PositionXOffset="0" PositionYOffset="0" Id="OrdersBoard" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Children>
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1720" SuggestedHeight="960" PositionXOffset="0" PositionYOffset="0" DoNotAcceptEvents="true" Sprite="StdAssets\Popup\canvas" />
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1714" SuggestedHeight="954" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#0D2022DA" />
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1700" SuggestedHeight="2" PositionXOffset="10" PositionYOffset="10" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" />
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1668" SuggestedHeight="1" PositionXOffset="26" PositionYOffset="95" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="55" SuggestedHeight="54" PositionXOffset="35" PositionYOffset="26" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#903C29FF" />
+            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="55" SuggestedHeight="54" PositionXOffset="35" PositionYOffset="25" Brush="Official.Ink" Brush.FontSize="37" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="令" DoNotAcceptEvents="true" />
+            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="318" SuggestedHeight="48" PositionXOffset="107" PositionYOffset="14" Brush="Official.Ink" Brush.FontSize="33" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#E8BF79FF" Text="战 场 编 组" DoNotAcceptEvents="true" />
+            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="340" SuggestedHeight="28" PositionXOffset="109" PositionYOffset="57" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#B6C9C3FF" Text="@Banner" DoNotAcceptEvents="true" />
+            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="286" SuggestedHeight="60" PositionXOffset="474" PositionYOffset="23" Brush="Popup.Button.Base" Command.Click="ExecuteSplit" DoNotPassEventsToChildren="true">
+              <Children>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="278" SuggestedHeight="52" PositionXOffset="4" PositionYOffset="4" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#19574FFF" IsVisible="@IsSplit" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="274" SuggestedHeight="3" PositionXOffset="6" PositionYOffset="54" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@IsSplit" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="278" SuggestedHeight="60" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="24" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="调兵分队    Ctrl + M" DoNotAcceptEvents="true" />
+              </Children>
+            </ButtonWidget>
+            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="304" SuggestedHeight="60" PositionXOffset="771" PositionYOffset="23" Brush="Popup.Button.Base" Command.Click="ExecuteOrders" DoNotPassEventsToChildren="true">
+              <Children>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="296" SuggestedHeight="52" PositionXOffset="4" PositionYOffset="4" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#19574FFF" IsVisible="@IsOrders" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="292" SuggestedHeight="3" PositionXOffset="6" PositionYOffset="54" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@IsOrders" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="296" SuggestedHeight="60" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="24" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="指挥扩展队    Ctrl + N" DoNotAcceptEvents="true" />
+              </Children>
+            </ButtonWidget>
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="241" SuggestedHeight="17" PositionXOffset="1114" PositionYOffset="45" DoNotAcceptEvents="true" Sprite="StdAssets\Popup\divider" />
+            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="156" SuggestedHeight="53" PositionXOffset="1442" PositionYOffset="26" Brush="Popup.Button.Base" Command.Click="ExecuteClassic" DoNotPassEventsToChildren="true">
+              <Children>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="148" SuggestedHeight="53" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="22" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="简版菜单" DoNotAcceptEvents="true" />
+              </Children>
+            </ButtonWidget>
+            <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="50" SuggestedHeight="50" PositionXOffset="1631" PositionYOffset="28" Brush="Popup.CloseButton" Command.Click="ExecuteClose" />
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1720" SuggestedHeight="960" PositionXOffset="0" PositionYOffset="0" DoNotAcceptEvents="true" IsVisible="@IsSplit">
+              <Children>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="396" SuggestedHeight="782" PositionXOffset="26" PositionYOffset="110" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#112425EB" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="396" SuggestedHeight="2" PositionXOffset="26" PositionYOffset="110" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="396" SuggestedHeight="1" PositionXOffset="26" PositionYOffset="891" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="612" SuggestedHeight="782" PositionXOffset="436" PositionYOffset="110" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#112425EB" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="612" SuggestedHeight="2" PositionXOffset="436" PositionYOffset="110" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="612" SuggestedHeight="1" PositionXOffset="436" PositionYOffset="891" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="631" SuggestedHeight="782" PositionXOffset="1063" PositionYOffset="110" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#F1DFBFFF" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="631" SuggestedHeight="2" PositionXOffset="1063" PositionYOffset="110" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="631" SuggestedHeight="1" PositionXOffset="1063" PositionYOffset="891" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="346" SuggestedHeight="48" PositionXOffset="48" PositionYOffset="119" Brush="Official.Ink" Brush.FontSize="27" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#E8BF79FF" Text="一    选择来源" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="360" SuggestedHeight="33" PositionXOffset="48" PositionYOffset="165" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#B6C9C3FF" Text="显示各队可供调动的普通士兵" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="337" SuggestedHeight="48" PositionXOffset="459" PositionYOffset="119" Brush="Official.Ink" Brush.FontSize="26" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#E8BF79FF" Text="@TroopCount" DoNotAcceptEvents="true" />
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="173" SuggestedHeight="47" PositionXOffset="856" PositionYOffset="117" Brush="Popup.Button.Base" Command.Click="ExecuteTypes" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="165" SuggestedHeight="47" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="@SwitchLabel" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <BrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="489" SuggestedHeight="50" PositionXOffset="454" PositionYOffset="167" Brush="SaveLoad.Search.Button">
+                  <Children>
+                    <EditableTextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="465" SuggestedHeight="38" PositionXOffset="12" PositionYOffset="6" Brush="SaveLoad.Search.InputText" Brush.FontSize="21" Text="@SearchText" DefaultSearchText="@SearchHint" GamepadNavigationIndex="0" />
+                  </Children>
+                </BrushWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="82" SuggestedHeight="50" PositionXOffset="947" PositionYOffset="167" Brush="Popup.Button.Base" Command.Click="ExecuteResetSearch" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="74" SuggestedHeight="50" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="清空" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <NavigationScopeTargeter ScopeID="OriginsNav" ScopeParent="..\Origins" ScopeMovements="Vertical" />
+                <NavigatableListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="376" SuggestedHeight="602" PositionXOffset="36" PositionYOffset="220" Id="Origins" DataSource="{Sources}" StackLayout.LayoutMethod="VerticalTopToBottom">
+                  <ItemTemplate>
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="376" SuggestedHeight="86" PositionXOffset="0" PositionYOffset="0" Brush="Popup.SelectionElement.Tuple" Command.Click="ExecuteChoose" IsSelected="@Active" IsEnabled="@Enabled" DominantSelectedState="true" DoNotPassEventsToChildren="true">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="370" SuggestedHeight="80" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#152827AD" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="370" SuggestedHeight="80" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#101D20F2" IsVisible="@Locked" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="370" SuggestedHeight="80" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#185B52F4" IsVisible="@Active" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="80" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@Active" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="370" SuggestedHeight="3" PositionXOffset="3" PositionYOffset="81" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDC8AFF" IsVisible="@Focused" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="47" SuggestedHeight="47" PositionXOffset="14" PositionYOffset="18" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#31524EFF" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="47" SuggestedHeight="47" PositionXOffset="14" PositionYOffset="18" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Mark" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="196" SuggestedHeight="39" PositionXOffset="75" PositionYOffset="7" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#FFF1D5FF" Text="@Title" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="286" SuggestedHeight="32" PositionXOffset="75" PositionYOffset="44" Brush="Official.Ink" Brush.FontSize="19" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#B6C9C3FF" Text="@Detail" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="102" SuggestedHeight="39" PositionXOffset="257" PositionYOffset="7" Brush="Official.Ink" Brush.FontSize="22" Brush.TextHorizontalAlignment="Right" Brush.FontColor="#E8BF79FF" Text="@Count" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                  </ItemTemplate>
+                </NavigatableListPanel>
+                <NavigationScopeTargeter ScopeID="SoldiersNav" ScopeParent="..\Soldiers" ScopeMovements="Vertical" />
+                <NavigatableListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="592" SuggestedHeight="602" PositionXOffset="446" PositionYOffset="220" Id="Soldiers" DataSource="{Troops}" StackLayout.LayoutMethod="VerticalTopToBottom">
+                  <ItemTemplate>
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="592" SuggestedHeight="86" PositionXOffset="0" PositionYOffset="0" Brush="Popup.SelectionElement.Tuple" Command.Click="ExecuteChoose" IsSelected="@Active" IsEnabled="@Enabled" DominantSelectedState="true" DoNotPassEventsToChildren="true">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="586" SuggestedHeight="80" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#152827AD" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="586" SuggestedHeight="80" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#101D20F2" IsVisible="@Locked" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="586" SuggestedHeight="80" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#185B52F4" IsVisible="@Active" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="80" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@Active" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="586" SuggestedHeight="3" PositionXOffset="3" PositionYOffset="81" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDC8AFF" IsVisible="@Focused" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="96" SuggestedHeight="68" PositionXOffset="14" PositionYOffset="9" DoNotAcceptEvents="true" Sprite="StdAssets\Popup\tuple_portrait_slot" />
+                        <ImageIdentifierWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="88" SuggestedHeight="60" PositionXOffset="18" PositionYOffset="13" TextureProviderName="CharacterImageTextureProvider" ImageId="@Art" HideWhenNull="true" IsBig="false" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="88" SuggestedHeight="60" PositionXOffset="18" PositionYOffset="13" Brush="Official.Ink" Brush.FontSize="27" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Mark" DoNotAcceptEvents="true" IsVisible="@ShowMark" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="350" SuggestedHeight="39" PositionXOffset="124" PositionYOffset="6" Brush="Official.Ink" Brush.FontSize="25" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#FFF1D5FF" Text="@Title" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="451" SuggestedHeight="34" PositionXOffset="124" PositionYOffset="43" Brush="Official.Ink" Brush.FontSize="19" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#B6C9C3FF" Text="@Detail" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="100" SuggestedHeight="39" PositionXOffset="472" PositionYOffset="6" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Right" Brush.FontColor="#E8BF79FF" Text="@Count" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                  </ItemTemplate>
+                </NavigatableListPanel>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="586" SuggestedHeight="58" PositionXOffset="449" PositionYOffset="452" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#B6C9C3FF" Text="@TroopHint" DoNotAcceptEvents="true" IsVisible="@NoTroops" />
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="104" SuggestedHeight="48" PositionXOffset="50" PositionYOffset="832" Brush="Popup.Button.Base" Command.Click="ExecuteSourceBack" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="96" SuggestedHeight="48" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="上一页" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="132" SuggestedHeight="48" PositionXOffset="157" PositionYOffset="832" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@SourcePage" DoNotAcceptEvents="true" />
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="104" SuggestedHeight="48" PositionXOffset="292" PositionYOffset="832" Brush="Popup.Button.Base" Command.Click="ExecuteSourceNext" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="96" SuggestedHeight="48" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="下一页" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="104" SuggestedHeight="48" PositionXOffset="476" PositionYOffset="832" Brush="Popup.Button.Base" Command.Click="ExecutePrevious" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="96" SuggestedHeight="48" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="上一页" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="318" SuggestedHeight="48" PositionXOffset="583" PositionYOffset="832" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@PageText" DoNotAcceptEvents="true" />
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="104" SuggestedHeight="48" PositionXOffset="904" PositionYOffset="832" Brush="Popup.Button.Base" Command.Click="ExecuteNext" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="96" SuggestedHeight="48" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="下一页" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="397" SuggestedHeight="50" PositionXOffset="1096" PositionYOffset="123" Brush="Official.Ink" Brush.FontSize="31" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#332615FF" Text="@ChosenName" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="168" SuggestedHeight="48" PositionXOffset="1490" PositionYOffset="125" Brush="Official.Ink" Brush.FontSize="24" Brush.TextHorizontalAlignment="Right" Brush.FontColor="#903C29FF" Text="@Available" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="560" SuggestedHeight="1" PositionXOffset="1095" PositionYOffset="184" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="300" SuggestedHeight="43" PositionXOffset="1097" PositionYOffset="197" Brush="Official.Ink" Brush.FontSize="25" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#694825FF" Text="三    调出人数" DoNotAcceptEvents="true" />
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="83" SuggestedHeight="62" PositionXOffset="1096" PositionYOffset="248" Brush="Popup.Button.Base" Command.Click="ExecuteLessTen" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="75" SuggestedHeight="62" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="−10" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="73" SuggestedHeight="62" PositionXOffset="1184" PositionYOffset="248" Brush="Popup.Button.Base" Command.Click="ExecuteLess" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="65" SuggestedHeight="62" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="29" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="−" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <BrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="222" SuggestedHeight="64" PositionXOffset="1264" PositionYOffset="247" Brush="SaveLoad.Search.Button">
+                  <Children>
+                    <EditableTextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="198" SuggestedHeight="52" PositionXOffset="12" PositionYOffset="6" Brush="SaveLoad.Search.InputText" Brush.FontSize="31" Text="@Amount" DefaultSearchText="人数" GamepadNavigationIndex="0" />
+                  </Children>
+                </BrushWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="73" SuggestedHeight="62" PositionXOffset="1494" PositionYOffset="248" Brush="Popup.Button.Base" Command.Click="ExecuteMore" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="65" SuggestedHeight="62" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="28" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="+" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="83" SuggestedHeight="62" PositionXOffset="1572" PositionYOffset="248" Brush="Popup.Button.Base" Command.Click="ExecuteMoreTen" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="75" SuggestedHeight="62" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="+10" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="270" SuggestedHeight="50" PositionXOffset="1096" PositionYOffset="321" Brush="Popup.Button.Base" Command.Click="ExecuteHalf" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="262" SuggestedHeight="50" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="一半" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="271" SuggestedHeight="50" PositionXOffset="1384" PositionYOffset="321" Brush="Popup.Button.Base" Command.Click="ExecuteAll" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="263" SuggestedHeight="50" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="全部" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="560" SuggestedHeight="1" PositionXOffset="1095" PositionYOffset="391" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="286" SuggestedHeight="48" PositionXOffset="1097" PositionYOffset="400" Brush="Official.Ink" Brush.FontSize="25" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#694825FF" Text="四    目标编组" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="278" SuggestedHeight="45" PositionXOffset="1377" PositionYOffset="402" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Right" Brush.FontColor="#694825FF" Text="原版队只能选空位" DoNotAcceptEvents="true" />
+                <NavigationScopeTargeter ScopeID="SplitTopSlotsNav" ScopeParent="..\SplitTopSlots" ScopeMovements="Horizontal" />
+                <NavigatableListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="560" SuggestedHeight="78" PositionXOffset="1095" PositionYOffset="452" Id="SplitTopSlots" DataSource="{TopSlots}" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                  <ItemTemplate>
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="140" SuggestedHeight="78" PositionXOffset="0" PositionYOffset="0" Brush="Popup.SelectionElement.Tuple" Command.Click="ExecuteChoose" IsSelected="@Active" IsEnabled="@Enabled" DominantSelectedState="true" DoNotPassEventsToChildren="true">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#152827AD" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#101D20F2" IsVisible="@Locked" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#185B52F4" IsVisible="@Active" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@Active" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="3" PositionXOffset="3" PositionYOffset="73" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDC8AFF" IsVisible="@Focused" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="128" SuggestedHeight="36" PositionXOffset="6" PositionYOffset="5" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="@Title" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="128" SuggestedHeight="32" PositionXOffset="6" PositionYOffset="38" Brush="Official.Ink" Brush.FontSize="19" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Detail" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                  </ItemTemplate>
+                </NavigatableListPanel>
+                <NavigationScopeTargeter ScopeID="SplitBottomSlotsNav" ScopeParent="..\SplitBottomSlots" ScopeMovements="Horizontal" />
+                <NavigatableListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="560" SuggestedHeight="78" PositionXOffset="1095" PositionYOffset="530" Id="SplitBottomSlots" DataSource="{BottomSlots}" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                  <ItemTemplate>
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="140" SuggestedHeight="78" PositionXOffset="0" PositionYOffset="0" Brush="Popup.SelectionElement.Tuple" Command.Click="ExecuteChoose" IsSelected="@Active" IsEnabled="@Enabled" DominantSelectedState="true" DoNotPassEventsToChildren="true">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#152827AD" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#101D20F2" IsVisible="@Locked" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#185B52F4" IsVisible="@Active" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@Active" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="3" PositionXOffset="3" PositionYOffset="73" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDC8AFF" IsVisible="@Focused" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="128" SuggestedHeight="36" PositionXOffset="6" PositionYOffset="5" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="@Title" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="128" SuggestedHeight="32" PositionXOffset="6" PositionYOffset="38" Brush="Official.Ink" Brush.FontSize="19" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Detail" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                  </ItemTemplate>
+                </NavigatableListPanel>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="270" SuggestedHeight="58" PositionXOffset="1096" PositionYOffset="625" Brush="Popup.Button.Base" Command.Click="ExecuteExtra" DoNotPassEventsToChildren="true" IsEnabled="@CanExtend">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="262" SuggestedHeight="50" PositionXOffset="4" PositionYOffset="4" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#19574FFF" IsVisible="@IsExtra" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="258" SuggestedHeight="3" PositionXOffset="6" PositionYOffset="52" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@IsExtra" />
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="262" SuggestedHeight="58" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="22" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="新建扩展队" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="60" SuggestedHeight="54" PositionXOffset="1390" PositionYOffset="627" Brush="Official.Ink" Brush.FontSize="22" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#332615FF" Text="队号" DoNotAcceptEvents="true" />
+                <BrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="206" SuggestedHeight="59" PositionXOffset="1450" PositionYOffset="624" Brush="SaveLoad.Search.Button">
+                  <Children>
+                    <EditableTextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="182" SuggestedHeight="47" PositionXOffset="12" PositionYOffset="6" Brush="SaveLoad.Search.InputText" Brush.FontSize="26" Text="@ExtraNumber" DefaultSearchText="9 或更高" GamepadNavigationIndex="0" />
+                  </Children>
+                </BrushWidget>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="562" SuggestedHeight="36" PositionXOffset="1095" PositionYOffset="692" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#694825FF" Text="扩展队从 9 开始，可直接填写空闲队号" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="560" SuggestedHeight="1" PositionXOffset="1095" PositionYOffset="737" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="560" SuggestedHeight="47" PositionXOffset="1095" PositionYOffset="744" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#332615FF" Text="@ReviewLine" DoNotAcceptEvents="true" />
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="561" SuggestedHeight="70" PositionXOffset="1095" PositionYOffset="802" Brush="Popup.Button.Base" Command.Click="ExecuteSubmit" DoNotPassEventsToChildren="true" IsEnabled="@CanSubmit">
+                  <Children>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="553" SuggestedHeight="62" PositionXOffset="4" PositionYOffset="4" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#863624FB" IsVisible="@CanSubmit" />
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="553" SuggestedHeight="70" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="28" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="确认编组" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+              </Children>
+            </Widget>
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1720" SuggestedHeight="960" PositionXOffset="0" PositionYOffset="0" DoNotAcceptEvents="true" IsVisible="@IsOrders">
+              <Children>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="687" SuggestedHeight="782" PositionXOffset="26" PositionYOffset="110" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#112425EB" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="687" SuggestedHeight="2" PositionXOffset="26" PositionYOffset="110" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="687" SuggestedHeight="1" PositionXOffset="26" PositionYOffset="891" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="966" SuggestedHeight="782" PositionXOffset="728" PositionYOffset="110" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#112425EB" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="966" SuggestedHeight="2" PositionXOffset="728" PositionYOffset="110" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="966" SuggestedHeight="1" PositionXOffset="728" PositionYOffset="891" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="222" SuggestedHeight="51" PositionXOffset="49" PositionYOffset="118" Brush="Official.Ink" Brush.FontSize="29" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#E8BF79FF" Text="扩 展 队" DoNotAcceptEvents="true" />
+                <BrushWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="311" SuggestedHeight="50" PositionXOffset="297" PositionYOffset="119" Brush="SaveLoad.Search.Button">
+                  <Children>
+                    <EditableTextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="287" SuggestedHeight="38" PositionXOffset="12" PositionYOffset="6" Brush="SaveLoad.Search.InputText" Brush.FontSize="21" Text="@SearchText" DefaultSearchText="@SearchHint" GamepadNavigationIndex="0" />
+                  </Children>
+                </BrushWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="82" SuggestedHeight="50" PositionXOffset="612" PositionYOffset="119" Brush="Popup.Button.Base" Command.Click="ExecuteResetSearch" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="74" SuggestedHeight="50" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="清空" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="183" SuggestedHeight="46" PositionXOffset="44" PositionYOffset="177" Brush="Popup.Button.Base" Command.Click="ExecutePage" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="175" SuggestedHeight="46" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="本页全选" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="228" SuggestedHeight="46" PositionXOffset="237" PositionYOffset="177" Brush="Popup.Button.Base" Command.Click="ExecuteEvery" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="220" SuggestedHeight="46" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="全部扩展队" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="220" SuggestedHeight="46" PositionXOffset="475" PositionYOffset="177" Brush="Popup.Button.Base" Command.Click="ExecuteClear" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="212" SuggestedHeight="46" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="清除选队" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <NavigationScopeTargeter ScopeID="CompaniesNav" ScopeParent="..\Companies" ScopeMovements="Vertical" />
+                <NavigatableListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="666" SuggestedHeight="592" PositionXOffset="36" PositionYOffset="231" Id="Companies" DataSource="{Squads}" StackLayout.LayoutMethod="VerticalTopToBottom">
+                  <ItemTemplate>
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="666" SuggestedHeight="74" PositionXOffset="0" PositionYOffset="0" Brush="Popup.SelectionElement.Tuple" Command.Click="ExecuteChoose" IsSelected="@Active" IsEnabled="@Enabled" DominantSelectedState="true" DoNotPassEventsToChildren="true">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="660" SuggestedHeight="68" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#152827AD" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="660" SuggestedHeight="68" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#101D20F2" IsVisible="@Locked" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="660" SuggestedHeight="68" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#185B52F4" IsVisible="@Active" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="68" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@Active" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="660" SuggestedHeight="3" PositionXOffset="3" PositionYOffset="69" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDC8AFF" IsVisible="@Focused" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="37" SuggestedHeight="38" PositionXOffset="15" PositionYOffset="18" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#BF9F66D8" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="35" SuggestedHeight="36" PositionXOffset="16" PositionYOffset="19" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#162628FF" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="37" SuggestedHeight="38" PositionXOffset="15" PositionYOffset="18" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Key" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="168" SuggestedHeight="34" PositionXOffset="66" PositionYOffset="6" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#E8BF79FF" Text="@Title" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="297" SuggestedHeight="34" PositionXOffset="222" PositionYOffset="6" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#FFF1D5FF" Text="@Mark" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="447" SuggestedHeight="31" PositionXOffset="68" PositionYOffset="38" Brush="Official.Ink" Brush.FontSize="19" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#B6C9C3FF" Text="@Detail" DoNotAcceptEvents="true" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="100" SuggestedHeight="60" PositionXOffset="507" PositionYOffset="6" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Right" Brush.FontColor="#E8BF79FF" Text="@Count" DoNotAcceptEvents="true" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="21" SuggestedHeight="21" PositionXOffset="624" PositionYOffset="25" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="17" SuggestedHeight="17" PositionXOffset="626" PositionYOffset="27" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#112425EB" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="11" SuggestedHeight="11" PositionXOffset="629" PositionYOffset="30" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDE8FFF" IsVisible="@Active" />
+                      </Children>
+                    </ButtonWidget>
+                  </ItemTemplate>
+                </NavigatableListPanel>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="663" SuggestedHeight="56" PositionXOffset="38" PositionYOffset="466" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#B6C9C3FF" Text="@SquadHint" DoNotAcceptEvents="true" IsVisible="@NoSquads" />
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="104" SuggestedHeight="48" PositionXOffset="78" PositionYOffset="832" Brush="Popup.Button.Base" Command.Click="ExecutePrevious" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="96" SuggestedHeight="48" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="上一页" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="370" SuggestedHeight="48" PositionXOffset="185" PositionYOffset="832" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@PageText" DoNotAcceptEvents="true" />
+                <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="104" SuggestedHeight="48" PositionXOffset="558" PositionYOffset="832" Brush="Popup.Button.Base" Command.Click="ExecuteNext" DoNotPassEventsToChildren="true">
+                  <Children>
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="96" SuggestedHeight="48" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="下一页" DoNotAcceptEvents="true" />
+                  </Children>
+                </ButtonWidget>
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="624" SuggestedHeight="50" PositionXOffset="755" PositionYOffset="122" Brush="Official.Ink" Brush.FontSize="31" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#E8BF79FF" Text="@Selection" DoNotAcceptEvents="true" />
+                <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="907" SuggestedHeight="40" PositionXOffset="756" PositionYOffset="168" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#B6C9C3FF" Text="@SelectedList" DoNotAcceptEvents="true" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="917" SuggestedHeight="1" PositionXOffset="752" PositionYOffset="214" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1720" SuggestedHeight="960" PositionXOffset="0" PositionYOffset="0" DoNotAcceptEvents="true" IsVisible="@IsGrid">
+                  <Children>
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="217" SuggestedHeight="49" PositionXOffset="1447" PositionYOffset="126" Brush="Popup.Button.Base" Command.Click="ExecuteCombo" DoNotPassEventsToChildren="true">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="209" SuggestedHeight="41" PositionXOffset="4" PositionYOffset="4" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#19574FFF" IsVisible="@IsCombo" />
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="205" SuggestedHeight="3" PositionXOffset="6" PositionYOffset="43" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@IsCombo" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="209" SuggestedHeight="49" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="@ModeLabel" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                    <NavigationScopeTargeter ScopeID="GridFirstNav" ScopeParent="..\GridFirst" ScopeMovements="Horizontal" />
+                    <NavigatableListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="932" SuggestedHeight="136" PositionXOffset="745" PositionYOffset="226" Id="GridFirst" DataSource="{First}" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                      <ItemTemplate>
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="233" SuggestedHeight="136" PositionXOffset="0" PositionYOffset="0" Brush="Popup.SelectionElement.Tuple" Command.Click="ExecuteChoose" IsSelected="@Active" IsEnabled="@Enabled" DominantSelectedState="true" DoNotPassEventsToChildren="true">
+                          <Children>
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#152827AD" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#101D20F2" IsVisible="@Locked" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#185B52F4" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="3" PositionXOffset="3" PositionYOffset="131" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDC8AFF" IsVisible="@Focused" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="37" SuggestedHeight="34" PositionXOffset="17" PositionYOffset="15" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#BF9F66D8" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="35" SuggestedHeight="32" PositionXOffset="18" PositionYOffset="16" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#162628FF" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="37" SuggestedHeight="34" PositionXOffset="17" PositionYOffset="15" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Key" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="212" SuggestedHeight="37" PositionXOffset="10" PositionYOffset="63" Brush="Official.Ink" Brush.FontSize="25" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="@Title" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="217" SuggestedHeight="29" PositionXOffset="8" PositionYOffset="99" Brush="Official.Ink" Brush.FontSize="18" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#B6C9C3FF" Text="@Detail" DoNotAcceptEvents="true" />
+                          </Children>
+                        </ButtonWidget>
+                      </ItemTemplate>
+                    </NavigatableListPanel>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="835" PositionYOffset="236" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIFollowMe" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1068" PositionYOffset="236" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OICharge" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1301" PositionYOffset="236" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIStop" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1534" PositionYOffset="236" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIMoveToPosition" Color="#F1CA82FF" />
+                    <NavigationScopeTargeter ScopeID="GridSecondNav" ScopeParent="..\GridSecond" ScopeMovements="Horizontal" />
+                    <NavigatableListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="932" SuggestedHeight="136" PositionXOffset="745" PositionYOffset="363" Id="GridSecond" DataSource="{Second}" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                      <ItemTemplate>
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="233" SuggestedHeight="136" PositionXOffset="0" PositionYOffset="0" Brush="Popup.SelectionElement.Tuple" Command.Click="ExecuteChoose" IsSelected="@Active" IsEnabled="@Enabled" DominantSelectedState="true" DoNotPassEventsToChildren="true">
+                          <Children>
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#152827AD" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#101D20F2" IsVisible="@Locked" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#185B52F4" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="3" PositionXOffset="3" PositionYOffset="131" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDC8AFF" IsVisible="@Focused" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="37" SuggestedHeight="34" PositionXOffset="17" PositionYOffset="15" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#BF9F66D8" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="35" SuggestedHeight="32" PositionXOffset="18" PositionYOffset="16" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#162628FF" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="37" SuggestedHeight="34" PositionXOffset="17" PositionYOffset="15" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Key" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="212" SuggestedHeight="37" PositionXOffset="10" PositionYOffset="63" Brush="Official.Ink" Brush.FontSize="25" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="@Title" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="217" SuggestedHeight="29" PositionXOffset="8" PositionYOffset="99" Brush="Official.Ink" Brush.FontSize="18" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#B6C9C3FF" Text="@Detail" DoNotAcceptEvents="true" />
+                          </Children>
+                        </ButtonWidget>
+                      </ItemTemplate>
+                    </NavigatableListPanel>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="835" PositionYOffset="373" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIAdvance" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1068" PositionYOffset="373" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIFallback" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1301" PositionYOffset="373" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIToggleFacing" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1534" PositionYOffset="373" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIGuardMe" Color="#F1CA82FF" />
+                    <NavigationScopeTargeter ScopeID="GridThirdNav" ScopeParent="..\GridThird" ScopeMovements="Horizontal" />
+                    <NavigatableListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="932" SuggestedHeight="136" PositionXOffset="745" PositionYOffset="500" Id="GridThird" DataSource="{Third}" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                      <ItemTemplate>
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="233" SuggestedHeight="136" PositionXOffset="0" PositionYOffset="0" Brush="Popup.SelectionElement.Tuple" Command.Click="ExecuteChoose" IsSelected="@Active" IsEnabled="@Enabled" DominantSelectedState="true" DoNotPassEventsToChildren="true">
+                          <Children>
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#152827AD" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#101D20F2" IsVisible="@Locked" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#185B52F4" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="3" PositionXOffset="3" PositionYOffset="131" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDC8AFF" IsVisible="@Focused" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="37" SuggestedHeight="34" PositionXOffset="17" PositionYOffset="15" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#BF9F66D8" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="35" SuggestedHeight="32" PositionXOffset="18" PositionYOffset="16" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#162628FF" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="37" SuggestedHeight="34" PositionXOffset="17" PositionYOffset="15" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Key" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="212" SuggestedHeight="37" PositionXOffset="10" PositionYOffset="63" Brush="Official.Ink" Brush.FontSize="25" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="@Title" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="217" SuggestedHeight="29" PositionXOffset="8" PositionYOffset="99" Brush="Official.Ink" Brush.FontSize="18" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#B6C9C3FF" Text="@Detail" DoNotAcceptEvents="true" />
+                          </Children>
+                        </ButtonWidget>
+                      </ItemTemplate>
+                    </NavigatableListPanel>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="835" PositionYOffset="510" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIFormLine" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1068" PositionYOffset="510" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIFormClose" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1301" PositionYOffset="510" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIFormLoose" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1534" PositionYOffset="510" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIFormSchiltron" Color="#F1CA82FF" />
+                    <NavigationScopeTargeter ScopeID="GridFourthNav" ScopeParent="..\GridFourth" ScopeMovements="Horizontal" />
+                    <NavigatableListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="932" SuggestedHeight="136" PositionXOffset="745" PositionYOffset="637" Id="GridFourth" DataSource="{Fourth}" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                      <ItemTemplate>
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="233" SuggestedHeight="136" PositionXOffset="0" PositionYOffset="0" Brush="Popup.SelectionElement.Tuple" Command.Click="ExecuteChoose" IsSelected="@Active" IsEnabled="@Enabled" DominantSelectedState="true" DoNotPassEventsToChildren="true">
+                          <Children>
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#152827AD" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#101D20F2" IsVisible="@Locked" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#185B52F4" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="130" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="227" SuggestedHeight="3" PositionXOffset="3" PositionYOffset="131" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDC8AFF" IsVisible="@Focused" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="37" SuggestedHeight="34" PositionXOffset="17" PositionYOffset="15" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#BF9F66D8" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="35" SuggestedHeight="32" PositionXOffset="18" PositionYOffset="16" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#162628FF" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="37" SuggestedHeight="34" PositionXOffset="17" PositionYOffset="15" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Key" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="212" SuggestedHeight="37" PositionXOffset="10" PositionYOffset="63" Brush="Official.Ink" Brush.FontSize="25" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="@Title" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="217" SuggestedHeight="29" PositionXOffset="8" PositionYOffset="99" Brush="Official.Ink" Brush.FontSize="18" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#B6C9C3FF" Text="@Detail" DoNotAcceptEvents="true" />
+                          </Children>
+                        </ButtonWidget>
+                      </ItemTemplate>
+                    </NavigatableListPanel>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="835" PositionYOffset="647" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIFormCircular" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1068" PositionYOffset="647" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIToggleFire" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1301" PositionYOffset="647" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIToggleFireActive" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="53" SuggestedHeight="53" PositionXOffset="1534" PositionYOffset="647" DoNotAcceptEvents="true" Sprite="Order\ItemIconsRound\OIToggleTransfer" Color="#F1CA82FF" />
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="915" SuggestedHeight="1" PositionXOffset="752" PositionYOffset="789" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="692" SuggestedHeight="66" PositionXOffset="761" PositionYOffset="804" Brush="Official.Ink" Brush.FontSize="22" Brush.TextHorizontalAlignment="Left" Brush.FontColor="#FFF1D5FF" Text="@QueueText" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="210" SuggestedHeight="68" PositionXOffset="1456" PositionYOffset="802" Brush="Popup.Button.Base" Command.Click="ExecuteDispatch" DoNotPassEventsToChildren="true" IsEnabled="@CanSend" IsVisible="@IsCombo">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="202" SuggestedHeight="60" PositionXOffset="4" PositionYOffset="4" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#903C29FF" IsVisible="@CanSend" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="202" SuggestedHeight="68" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="24" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="发出军令" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
+                <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1720" SuggestedHeight="960" PositionXOffset="0" PositionYOffset="0" DoNotAcceptEvents="true" IsVisible="@IsMerge">
+                  <Children>
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="214" SuggestedHeight="49" PositionXOffset="1448" PositionYOffset="126" Brush="Popup.Button.Base" Command.Click="ExecuteOrders" DoNotPassEventsToChildren="true">
+                      <Children>
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="206" SuggestedHeight="49" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="21" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="返回军令" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="633" SuggestedHeight="580" PositionXOffset="894" PositionYOffset="248" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#F1DFBFFF" />
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="603" SuggestedHeight="62" PositionXOffset="908" PositionYOffset="272" Brush="Official.Ink" Brush.FontSize="32" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#332615FF" Text="并 回 原 版 队" DoNotAcceptEvents="true" />
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="607" SuggestedHeight="48" PositionXOffset="906" PositionYOffset="338" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#694825FF" Text="选择空位可单独接管，已有士兵时沿用目标队命令" DoNotAcceptEvents="true" />
+                    <NavigationScopeTargeter ScopeID="ReturnTopSlotsNav" ScopeParent="..\ReturnTopSlots" ScopeMovements="Horizontal" />
+                    <NavigatableListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="560" SuggestedHeight="78" PositionXOffset="930" PositionYOffset="406" Id="ReturnTopSlots" DataSource="{TopSlots}" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                      <ItemTemplate>
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="140" SuggestedHeight="78" PositionXOffset="0" PositionYOffset="0" Brush="Popup.SelectionElement.Tuple" Command.Click="ExecuteChoose" IsSelected="@Active" IsEnabled="@Enabled" DominantSelectedState="true" DoNotPassEventsToChildren="true">
+                          <Children>
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#152827AD" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#101D20F2" IsVisible="@Locked" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#185B52F4" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="3" PositionXOffset="3" PositionYOffset="73" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDC8AFF" IsVisible="@Focused" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="128" SuggestedHeight="36" PositionXOffset="6" PositionYOffset="5" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="@Title" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="128" SuggestedHeight="32" PositionXOffset="6" PositionYOffset="38" Brush="Official.Ink" Brush.FontSize="19" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Detail" DoNotAcceptEvents="true" />
+                          </Children>
+                        </ButtonWidget>
+                      </ItemTemplate>
+                    </NavigatableListPanel>
+                    <NavigationScopeTargeter ScopeID="ReturnBottomSlotsNav" ScopeParent="..\ReturnBottomSlots" ScopeMovements="Horizontal" />
+                    <NavigatableListPanel WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="560" SuggestedHeight="78" PositionXOffset="930" PositionYOffset="484" Id="ReturnBottomSlots" DataSource="{BottomSlots}" StackLayout.LayoutMethod="HorizontalLeftToRight">
+                      <ItemTemplate>
+                        <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="140" SuggestedHeight="78" PositionXOffset="0" PositionYOffset="0" Brush="Popup.SelectionElement.Tuple" Command.Click="ExecuteChoose" IsSelected="@Active" IsEnabled="@Enabled" DominantSelectedState="true" DoNotPassEventsToChildren="true">
+                          <Children>
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#152827AD" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#101D20F2" IsVisible="@Locked" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#185B52F4" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="5" SuggestedHeight="72" PositionXOffset="3" PositionYOffset="3" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#E8BF79FF" IsVisible="@Active" />
+                            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="134" SuggestedHeight="3" PositionXOffset="3" PositionYOffset="73" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#FFDC8AFF" IsVisible="@Focused" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="128" SuggestedHeight="36" PositionXOffset="6" PositionYOffset="5" Brush="Official.Ink" Brush.FontSize="23" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="@Title" DoNotAcceptEvents="true" />
+                            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="128" SuggestedHeight="32" PositionXOffset="6" PositionYOffset="38" Brush="Official.Ink" Brush.FontSize="19" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Detail" DoNotAcceptEvents="true" />
+                          </Children>
+                        </ButtonWidget>
+                      </ItemTemplate>
+                    </NavigatableListPanel>
+                    <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="560" SuggestedHeight="1" PositionXOffset="930" PositionYOffset="588" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+                    <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="560" SuggestedHeight="69" PositionXOffset="930" PositionYOffset="600" Brush="Official.Ink" Brush.FontSize="26" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#332615FF" Text="@ReviewLine" DoNotAcceptEvents="true" />
+                    <ButtonWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="558" SuggestedHeight="78" PositionXOffset="931" PositionYOffset="688" Brush="Popup.Button.Base" Command.Click="ExecuteSubmit" DoNotPassEventsToChildren="true" IsEnabled="@CanSubmit">
+                      <Children>
+                        <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="550" SuggestedHeight="70" PositionXOffset="4" PositionYOffset="4" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#903C29FF" IsVisible="@CanSubmit" />
+                        <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="550" SuggestedHeight="78" PositionXOffset="4" PositionYOffset="0" Brush="Official.Ink" Brush.FontSize="28" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#FFF1D5FF" Text="确认合并" DoNotAcceptEvents="true" />
+                      </Children>
+                    </ButtonWidget>
+                  </Children>
+                </Widget>
+              </Children>
+            </Widget>
+            <Widget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1660" SuggestedHeight="1" PositionXOffset="29" PositionYOffset="903" DoNotAcceptEvents="true" Sprite="BlankWhiteSquare_9" Color="#A18451AC" />
+            <TextWidget WidthSizePolicy="Fixed" HeightSizePolicy="Fixed" SuggestedWidth="1648" SuggestedHeight="43" PositionXOffset="36" PositionYOffset="906" Brush="Official.Ink" Brush.FontSize="20" Brush.TextHorizontalAlignment="Center" Brush.FontColor="#E8BF79FF" Text="@Footer" DoNotAcceptEvents="true" />
+          </Children>
+        </Widget>
+      </Children>
+    </Widget>
+  </Window>
+</Prefab>

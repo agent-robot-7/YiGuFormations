@@ -154,7 +154,7 @@ internal class MovieCheck
             Set(s,"Tier",cavalry?7:4);
             Set(s,"CultureId",cavalry?"youzhou":"liangzhou");
             Set(s,"CultureName",cavalry?"幽州":"凉州");
-            Set(s,"Roles",Enum.Parse(role,cavalry?"HorseArcher":"Spear, Pole, Foot"));
+            Set(s,"Roles",Enum.Parse(role,cavalry?"MountedBow":"PolearmInfantry"));
             Set(s,"ServiceNo",i==16?0:i+1);Set(s,"ServiceName",i==16?"":"李虎"+i);Set(s,"ServiceTitle",i==0?"虎牢卫士":"");
             pool.Add(s);
         }
@@ -184,7 +184,7 @@ internal class MovieCheck
         try
         {
             click("类别");
-            Expect(prop("ByRole")&&shows("枪矛步兵"),page+" role");
+            Expect(prop("ByRole")&&shows("长杆步兵")&&shows("弩骑兵")&&rows.ChildCount==9,page+" role");
             click("阶数");
             Expect(prop("ByTier")&&shows("7 阶")&&shows("4 阶"),page+" tier");
             var search=Visible(root).OfType<EditableTextWidget>().Single(t=>t.DefaultSearchText=="查找阶数");

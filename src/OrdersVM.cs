@@ -213,7 +213,7 @@ namespace YiGuFormations
             {
                 var item=f;
                 string mark=f.Tier>=0&&f.TroopId==null?f.Tier.ToString():f.Label.Substring(0,1);
-                Troops.Add(new OrderRowVM(0,f.Label,f.Hint,f.Available+" 人",f,ChooseTroop,true,"",Art(f.TroopId),mark,
+                Troops.Add(new OrderRowVM(0,f.Label,f.Hint,f.Available+" 人",f,ChooseTroop,f.Available>0,"",Art(f.TroopId),mark,
                     f.TroopId!=null?null:(Action)(()=>Browse(item))));
             }
             ChooseTroop(ByName?Troops.FirstOrDefault():null);

@@ -59,7 +59,7 @@ internal static class Probe
     internal static void Run(string[] args)
     {
         bool legacy=args[3]=="old";
-        string expected=legacy?"3.0.0.0":"3.1.0.0";
+        string expected=legacy?"3.0.0.0":"3.1.1.0";
         var yigu=Assembly.LoadFrom(Path.Combine(args[0],@"Modules\YiGuThreeKingdoms\bin\Win64_Shipping_Client\Yigu.ThreeKingdoms.dll"));
         var mod=Assembly.LoadFrom(Path.Combine(args[2],@"bin\Win64_Shipping_Client\YiGuFormations.dll"));
         Check(mod.GetName().Version.ToString()==expected,"wrong build under test");

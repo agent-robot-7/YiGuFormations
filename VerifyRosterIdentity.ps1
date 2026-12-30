@@ -13,7 +13,7 @@ $opts=@('/nologo','/utf8output','/codepage:65001','/target:exe','/platform:x64',
 foreach($name in 'MountAndBlade','Core','Library','ObjectSystem','CampaignSystem','Engine','DotNet','SaveSystem','Localization','InputSystem','NavigationSystem'){
   $opts+="/reference:$bin\TaleWorlds.$name.dll"
 }
-& $compiler @opts "$PSScriptRoot\src\Roster.cs" "$PSScriptRoot\src\RosterIdentity.cs" "$PSScriptRoot\offline\VerifyRosterIdentity.cs"
+& $compiler @opts "$PSScriptRoot\src\Branches.cs" "$PSScriptRoot\src\Roster.cs" "$PSScriptRoot\src\RosterIdentity.cs" "$PSScriptRoot\offline\VerifyRosterIdentity.cs"
 if($LASTEXITCODE){throw "Compilation failed"}
 foreach($file in 'none',$MusterDll) {
   & $exe $file $bin $native $harmony

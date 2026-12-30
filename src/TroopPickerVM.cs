@@ -11,7 +11,7 @@ namespace YiGuFormations
     // UI navigation is deliberately separate from the current draft.
     public abstract class TroopPickerVM : ViewModel
     {
-        private const int Size=8;
+        private const int Size=9;
         private List<Soldier> pool;
         private List<Filter> options=new List<Filter>();
         private Filter scope;
@@ -68,7 +68,7 @@ namespace YiGuFormations
         private void Switch(Divide next){if(pool!=null)SetPool(pool,next);}
         internal void Browse(Filter parent)
         {
-            if(parent==null||parent.TroopId!=null||InGroup)return;
+            if(parent==null||parent.Available==0||parent.TroopId!=null||InGroup)return;
             parentQuery=query;parentPage=page;scope=parent;page=0;query="";RefreshPicker();
         }
         public void ExecuteScopeBack()
@@ -97,7 +97,7 @@ namespace YiGuFormations
             if(AtRoot&&ByCulture)
             {
                 var cultures=pool.Where(t=>!String.IsNullOrWhiteSpace(t.CultureId)).GroupBy(t=>t.CultureId)
-                    .OrderBy(g=>g.First().CultureName).ThenBy(g=>g.Key,StringComparer.Ordinal);
+                    .OrderBy(g=>g.Key==YiGuTroops.Branches.Other?1:0).ThenBy(g=>g.First().CultureName).ThenBy(g=>g.Key,StringComparer.Ordinal);
                 foreach(var batch in cultures.GroupBy(g=>g.First().CultureName))
                 {
                     int n=0;

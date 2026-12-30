@@ -1,4 +1,5 @@
 using System;
+using YiGuTroops;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -15,7 +16,10 @@ namespace YiGuFormations
     internal enum Role
     {
         None = 0, Spear = 1, Pole = 2, Shield = 4, Bow = 8, Crossbow = 16,
-        Cavalry = 32, HorseArcher = 64, Foot = 128
+        Cavalry = 32, HorseArcher = 64, Foot = 128,
+        // Never reuse a 3.1.0 mask: existing plans still select by mission equipment.
+        PolearmInfantry=256, OneHandedInfantry=512, TwoHandedInfantry=1024, Archer=2048,
+        Crossbowman=4096, PolearmCavalry=8192, OneHandedCavalry=16384, MountedBow=32768, CrossbowCavalry=65536
     }
 
     internal sealed class Soldier
@@ -27,7 +31,7 @@ namespace YiGuFormations
         internal readonly string ServiceName, ServiceTitle;
         public readonly Role Roles;
         public readonly int Tier;
-        public readonly string CultureId, CultureName;
+        public readonly string CultureId, CultureName, OriginalCulture;
 
         public readonly int GroupNumber;
         public Soldier(Agent unit, int groupNumber)
@@ -41,10 +45,22 @@ namespace YiGuFormations
             RosterIdentity.Read(unit,out ServiceNo,out ServiceName,out ServiceTitle);
             Roles = ReadRoles(unit, Name);
 #if SIMULATION
+            int branch=Branches.Training(Id);
+            if(branch<0)
+            {
+                bool heavy=unit.Equipment!=null && unit.Equipment.Any(w=>!w.IsEmpty &&
+                    (w.HasAnyUsageWithWeaponClass(WeaponClass.TwoHandedSword) || w.HasAnyUsageWithWeaponClass(WeaponClass.TwoHandedAxe)));
+                bool bow=unit.Equipment!=null && unit.Equipment.Any(w=>!w.IsEmpty && w.HasAnyUsageWithWeaponClass(WeaponClass.Bow));
+                bool bolt=unit.Equipment!=null && unit.Equipment.Any(w=>!w.IsEmpty && w.HasAnyUsageWithWeaponClass(WeaponClass.Crossbow));
+                bool pole=unit.Equipment!=null && unit.Equipment.Any(w=>!w.IsEmpty && !w.HasAnyUsageWithWeaponClass(WeaponClass.Javelin) &&
+                    (w.HasAnyUsageWithWeaponClass(WeaponClass.OneHandedPolearm)||w.HasAnyUsageWithWeaponClass(WeaponClass.TwoHandedPolearm)||w.HasAnyUsageWithWeaponClass(WeaponClass.LowGripPolearm)));
+                branch=Branches.Decide(unit.HasMount,bow,bolt,pole,heavy);
+            }
             Tier=unit.Character.Tier;
             CultureId=unit.Character.CultureId;
             CultureName=unit.Character.CultureName;
 #else
+            int branch=Branches.Of(unit.Character,Id);
             Tier=ReadTier(unit.Character);
             var culture=unit.Character.Culture;
             if(culture!=null)
@@ -53,7 +69,10 @@ namespace YiGuFormations
                 if(culture.Name!=null)CultureName=culture.Name.ToString();
             }
 #endif
-            if(String.IsNullOrWhiteSpace(CultureName))CultureName="未详";
+            Roles|=(Role)(256<<branch);
+            OriginalCulture=CultureId;
+            if(Branches.Unknown(CultureId,CultureName)){CultureId=Branches.Other;CultureName="其他";}
+            else CultureName=CultureName.Trim();
         }
 #if !SIMULATION
         internal static int ReadTier(BasicCharacterObject troop)
@@ -134,30 +153,23 @@ namespace YiGuFormations
             return (TroopId!=null || RoleMask!=Role.None || Tier>=0 || CultureId!=null) &&
                 (TroopId==null || s.Id==TroopId) &&
                 (RoleMask==Role.None || (s.Roles & RoleMask)!=0) &&
-                (Tier<0 || Tier==s.Tier) && (CultureId==null || CultureId==s.CultureId);
+                (Tier<0 || Tier==s.Tier) && (CultureId==null || CultureId==s.CultureId || CultureId==s.OriginalCulture);
         }
 
         internal static List<Filter> Roles(List<Soldier> soldiers)
         {
             var result = new List<Filter>();
-            Action<string, Role, string> addRole = (name, mask, hint) =>
+            for(int i=0;i<Branches.Names.Length;i++)
             {
-                int n = soldiers.Count(s => (s.Roles & mask) != 0);
-                if (n > 0) result.Add(new Filter(name, mask, null, n, hint));
-            };
-            addRole("枪矛步兵", Role.Spear, "携带枪、矛或槊的步兵，排除骑兵和弓弩手");
-            addRole("长杆步兵", Role.Pole, "含长枪、矛、戟等长杆近战武器");
-            addRole("持盾步兵", Role.Shield, "带盾的近战步兵，可与枪矛步兵重叠");
-            addRole("步弓手", Role.Bow, "徒步持弓");
-            addRole("步弩手", Role.Crossbow, "徒步持弩");
-            addRole("近战骑兵", Role.Cavalry, "骑乘且不带弓弩");
-            addRole("骑射兵", Role.HorseArcher, "骑乘且带弓或弩");
-            addRole("近战步兵", Role.Foot, "未骑乘且不带弓弩");
+                var mask=(Role)(256<<i);
+                var n=soldiers.Count(s=>(s.Roles & mask)!=0);
+                result.Add(new Filter(Branches.Names[i],mask,null,n,"按新军类别筛选"));
+            }
             return result;
         }
         public static List<Filter> Build(List<Soldier> soldiers)
         {
-            var result=Roles(soldiers);
+            var result=Roles(soldiers).Where(r=>r.Available>0).ToList();
             // IDs distinguish troops with identical localized names.
             var groups = soldiers.GroupBy(s => s.Id).OrderBy(g => g.First().Name)
                                  .ThenBy(g => g.Key, StringComparer.Ordinal).ToList();

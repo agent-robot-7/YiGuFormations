@@ -48,16 +48,16 @@ function New-SampleBoards {
         # Source formation, name, culture, tier, quantity and equipment.
         @(1,'西凉长枪卫','雍凉',4,22,'spear'), @(1,'荆州枪阵武卫','荆州',5,14,'spear'),
         @(1,'中原长戟甲士','兖州',4,24,'ji'), @(1,'幽州重装剑士','幽州',4,17,'shield'),
-        @(1,'中垒禁军','兖州',6,18,'shield'), @(1,'河朔私兵','冀州',1,12,'shield'),
-        @(1,'重装大戟士','冀州',6,21,'ji'), @(1,'并州材士','并州',2,12,'spear'),
+        @(1,'中垒禁军','兖州',6,18,'shield'), @(1,'河朔私兵','卡拉德',1,12,'shield'),
+        @(1,'重装大戟士','冀州',6,21,'ji'), @(1,'并州材士','并州',2,12,'heavy'),
         @(2,'飘雪长弓','青州',6,18,'bow'), @(2,'中原射声引强','兖州',5,38,'bow'),
         @(2,'幽云劲弓手','幽州',5,16,'bow'), @(2,'十二石弩士','冀州',6,19,'crossbow'),
-        @(3,'西凉铁骑','雍凉',6,16,'horse'), @(3,'并州狼骑','并州',7,12,'horse'),
-        @(3,'虎豹骑','兖州',7,14,'horse'), @(3,'幽州轻骑','幽州',3,15,'horse'),
+        @(3,'西凉铁骑','雍凉',6,16,'lance'), @(3,'并州狼骑','并州',7,12,'lance'),
+        @(3,'虎豹骑','兖州',7,14,'lance'), @(3,'幽州轻骑','幽州',3,15,'horse'),
         @(3,'渔阳突骑','幽州',6,11,'horse'), @(4,'白马义从','幽州',7,32,'mountedBow'),
-        @(4,'上谷骑射','幽州',6,13,'mountedBow'), @(4,'代北骑射','并州',6,17,'mountedBow')
+        @(4,'上谷骑射','幽州',6,13,'mountedBow'), @(4,'代北骑射','并州',6,17,'mountedBolt')
     )
-    $classes=@{spear='TwoHandedPolearm';ji='TwoHandedPolearm';shield='OneHandedSword';bow='Bow';crossbow='Crossbow';horse='OneHandedSword';mountedBow='Bow'}
+    $classes=@{spear='TwoHandedPolearm';ji='TwoHandedPolearm';shield='OneHandedSword';bow='Bow';crossbow='Crossbow';horse='OneHandedSword';mountedBow='Bow';heavy='TwoHandedAxe';lance='TwoHandedPolearm';mountedBolt='Crossbow'}
     # Coprime name pools give distinct, reproducible muster entries.
     $families='郭周李侯陈张刘赵郑王薛崔顾余唐杜许吴申马蒋徐曹'
     $given='进衡毅兴平烈朔策杰安达恭清义威荣宣朗承'
@@ -75,7 +75,7 @@ function New-SampleBoards {
             $a.ServiceName=[string]$families[$serial%$families.Length]+$given[$serial%$given.Length]
             $a.ServiceTitle=if($serial%3 -eq 0){$honours[$serial%$honours.Count]}else{''}
             $serial++
-            $a.HasMount=$gear -in 'horse','mountedBow'
+            $a.HasMount=$gear -in 'horse','mountedBow','lance','mountedBolt'
             $a.HasShieldCached=$gear -eq 'shield'
             $a.Equipment[0]=$weapon
         }
@@ -90,7 +90,7 @@ function New-SampleBoards {
     foreach($kind in 'preview','tier','name','culture','group'){
         $panel=New-SampleModel 'PlanVM' @($battle,$true,$null,$store,1,$null)
         switch($kind){
-            'preview' {$panel.ExecuteRole();$title='枪矛步兵'}
+            'preview' {$panel.ExecuteRole();$title='长杆步兵'}
             'tier' {$panel.ExecuteTier();$title='6 阶'}
             'name' {$panel.ExecuteName();$title=$panel.Types[0].Title}
             'culture' {$panel.ExecuteCulture();$title='幽州'}

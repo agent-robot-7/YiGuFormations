@@ -113,7 +113,7 @@ internal static partial class Simulation
         Tick(true);
         Expect(list.IsSeachAvailable && list.MinSelectableOptionCount == 1 && list.MaxSelectableOptionCount == 1, "search and single select");
         Expect(list.InquiryElements.Any(e => e.Title == "西凉长枪卫  ·  36 人"), "eligible exact count");
-        Expect(list.InquiryElements.Any(e => e.Title == "【分类】枪矛步兵  ·  37 人"), "category count");
+        Expect(list.InquiryElements.Any(e => e.Title == "【分类】长杆步兵  ·  37 人"), "category count");
         Choose("西凉长枪卫");
         foreach (var s in new [] { null, "", "0", "-1", "3.5", "1a", "37", "999999999999999999" })
             Expect(!text.TextCondition(s).Item1, "reject " + s);
@@ -132,7 +132,7 @@ internal static partial class Simulation
         Choose("西凉长枪卫");
         Type("*"); Choose("第 6 队");
         Expect(slots[5].CountOfUnits == 6 && slots[4].CountOfUnits == 30, "split remaining");
-        Tick(true); Choose("从指定队伍"); Choose("第 5 队"); Choose("【分类】枪矛步兵");
+        Tick(true); Choose("从指定队伍"); Choose("第 5 队"); Choose("【分类】长杆步兵");
         Type("7"); Choose("第 7 队");
         Expect(slots[4].CountOfUnits == 23 && slots[6].CountOfUnits == 7, "explicit resplit");
         Tick(true);
@@ -195,9 +195,11 @@ internal static partial class Simulation
         var battle = new BattleOrders(mission.PlayerTeam, mission.MainAgent);
         var roster = battle.ReadRoster();
         var filters = Filter.Build(roster);
-        Expect(filters.Single(f => f.Label == "枪矛步兵").Available == 4, "real weapon, not javelin or horse");
+        Expect(roster.Count(t=>(t.Roles&Role.Spear)!=0) == 4, "real weapon, not javelin or horse");
         Expect(filters.Single(f => f.Label == "长杆步兵").Available == 5, "includes halberds");
-        Expect(filters.Single(f => f.Label == "持盾步兵").Available == 1, "shield");
+        Expect(roster.Count(t=>(t.Roles&Role.Shield)!=0) == 1, "legacy shield");
+        Expect(Filter.Roles(roster).Count==9 && Filter.Roles(roster).Sum(r=>r.Available)==roster.Count &&
+               roster.All(x=>Filter.Roles(roster).Count(r=>r.Matches(x))==1),"one training branch per soldier");
         var exact = filters.Single(f => f.Label == "同名 · 2");
         Expect(battle.Execute(null, exact, 1, slots[4]) == null && d1.Formation == slots[0] && d2.Formation == slots[4], "ID, not shared name");
     }

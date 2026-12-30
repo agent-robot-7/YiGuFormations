@@ -12,6 +12,36 @@ internal static partial class Simulation
         var store=new PlanStore(path);
         try
         {
+            Reset();
+            // Real-world legacy schema, also used by a 49-man shield formation.
+            Directory.CreateDirectory(path);
+            File.WriteAllText(store.PathOf(5),"<YiGuFormations schema=\"1\"><Squad number=\"9\" count=\"49\" troop=\"\" category=\"Shield\" label=\"持盾步兵\" position=\"原地\" /></YiGuFormations>");
+            var previous=store.Load(5).Rows.Single();
+            var shield=Add(1);shield.HasShieldCached=true;
+            Expect(previous.Count==49 && previous.Filter.Matches(new Soldier(shield,1)) &&
+                !previous.Filter.Matches(new Soldier(Add(1),1)),"preserve old shield plan");
+            var nine=new Lineup();
+            for(int k=0;k<9;k++)
+            {
+                string id="tk_new_army_"+k+"_101";
+                var trainee=new Soldier(Add(1,id,"同名亲卫"),1);
+                var roles=Filter.Roles(new System.Collections.Generic.List<Soldier>{trainee});
+                Expect(roles.Count==9 && roles.Count(x=>x.Available==1)==1 && roles[k].Matches(trainee) &&
+                    roles[k].Label==YiGuTroops.Branches.Names[k],"training ID overrides random gear "+k);
+                var row=new Detail{Number=k+9};row.Pick(roles[k],1);nine.Rows.Add(row);
+            }
+            store.Save(5,nine,true);
+            var recalled=store.Load(5);
+            Expect(recalled.Rows.Count==9&&recalled.Rows.Select(r=>r.Mask).SequenceEqual(nine.Rows.Select(r=>r.Mask)),"all nine filters round trip");
+            Reset();
+            foreach(var id in new[]{"neutral_culture","custom",null}){
+                var other=Add(1);other.Character.CultureId=id;
+                other.Character.CultureName=id=="custom"?"卡拉德":id=="neutral_culture"?"Calradian":null;
+            }
+            var combined=new OrdersHarness().Open();combined.ExecuteCulture();
+            Expect(combined.Troops.Count==1 && combined.Troops[0].Title=="其他","merge anonymous cultures");
+            combined.Troops.Single().ExecuteChoose();
+            Expect(combined.Amount=="3","other category includes absent culture");
             var exact=new Filter("西凉长枪卫",Role.None,"xiliang",3,"");
             var spears=new Filter("枪矛步兵",Role.Spear,null,4,"");
             var draft=new Lineup();

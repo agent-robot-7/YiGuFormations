@@ -80,7 +80,7 @@ namespace YiGuFormations
                 Hook(h,vmType,"OpenToggleOrder","BeforeOpen",null,typeof(bool),typeof(bool));
                 Hook(h,typeof(OrderItemVM),"OnExecuteAction","BeforeAction",null,typeof(VisualOrderExecutionParameters));
                 ready=true;
-                Debug.Print("[YiGuFormations] 3.1.0 order UI connected (view models only)");
+                Debug.Print("[YiGuFormations] 3.1.1 order UI connected (view models only)");
             }
             catch(Exception ex)
             {
